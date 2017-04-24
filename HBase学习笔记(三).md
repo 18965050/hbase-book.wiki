@@ -32,7 +32,7 @@ scan 'test', { VERSIONS => 3 }	#两条数据都显示了
 
 #### Put
 - single put: 例子参考`PutExample.java`
-- client side write buffer: 单词更新或插入对于大量数据的操作性能很差, 这时候可以考虑BufferedMutator, 其可以通过`Connection.getBufferedMutator(TableName tableName)`或`Connection.getBufferedMutator(BufferedMutatorParams params)`获取, 大小默认为`hbase-default.xml中base.client.write.buffer的配置值(2MB), 不能配置大于hbase.client.keyvalue.maxsize的值`. 例子参考`BufferedMutatorExample.java`
+- client side write buffer: 单次更新或插入对于大量数据的操作性能很差, 这时候可以考虑BufferedMutator, 其可以通过`Connection.getBufferedMutator(TableName tableName)`或`Connection.getBufferedMutator(BufferedMutatorParams params)`获取, 大小默认为`hbase-default.xml中base.client.write.buffer的配置值(2MB), 不能配置大于hbase.client.keyvalue.maxsize的值`. 例子参考`BufferedMutatorExample.java`
 BufferedMutator在flush的时候, 会自动进行排序和分组到对应的RegionServer上.
 - list put: 例子参考`PutListExample.java`
 - checkAndPut: 例子参考`CheckAndPutExample.java`
